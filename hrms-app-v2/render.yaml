@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: hrms-app
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /opt/render/project/src/data/attendance.db
+      - key: RUN_BACKGROUND_JOBS
+        value: "1"
+    disk:
+      name: hrms-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
